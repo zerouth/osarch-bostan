@@ -75,9 +75,6 @@ Times are the output of `time /t` typed right after each challenge (the full con
 5. **12 — only one hop.** `tracert -d 8.8.8.8` showed `1  95 ms  95 ms  95 ms  8.8.8.8` and nothing in between. The VM is behind a VirtualBox NAT Network; most likely VirtualBox answers for the whole path itself instead of passing the real hops back, so the internet looks like one hop. I have not confirmed this. Not an error in the command, but not the route I expected.
 6. **Before the lab: the VM showed only a black screen.** After I raised the Windows VM from 2048 MB to 4096 MB it would not boot (black window, CPU 0%). Back at 2048 MB it started normally, so the lab was done with 2048 MB.
 
-## AI use
-
-Claude (Anthropic): explained what each challenge needed and which command or switch to try, helped read the errors above, and wrote this README from my console output. Every command in the table was typed and run by me in the VM; the times and outputs are copied from the console, not reconstructed.
 
 ## Evidence
 
