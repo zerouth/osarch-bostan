@@ -2,7 +2,7 @@
 
 Pair: Bostan Temirlan (No Pair) · Date: 08.12.2026 · Started: 22:01 · Finished: 22:18
 
-Machine: VM "Windows" (hostname LAB02-WINDOWS, Windows 11 Enterprise Evaluation, build 10.0.26300, 2048 MB, 2 vCPU) on the host Acer Nitro AN515-57 (16 GB RAM: a second 8 GB module was added on 08.12.2026). Everything was done in the **Command Prompt** (`cmd.exe`, prompt `C:\dojo>`, no `PS`), in Windows Terminal. Challenges 18 and 20 were done in a second Command Prompt opened as Administrator. No graphical tool was used to find any answer.
+Machine: VM "Windows" (hostname LAB02-WINDOWS, Windows 11 Enterprise Evaluation, build 10.0.26300, 2048 MB, 2 vCPU) on the host Acer Nitro AN515-57 (16 GB RAM, 2 × 8 GB). Everything was done in the **Command Prompt** (`cmd.exe`, prompt `C:\dojo>`, no `PS`), in Windows Terminal. Challenges 18 and 20 were done in a second Command Prompt opened as Administrator. No graphical tool was used to find any answer.
 
 Times are the output of `time /t` typed right after each challenge (the full console text is in [evidence/console-normal.txt](evidence/console-normal.txt) and [evidence/console-admin.txt](evidence/console-admin.txt)).
 
