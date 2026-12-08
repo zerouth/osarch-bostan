@@ -1,0 +1,707 @@
+Microsoft Windows [Version 10.0.26300.9457]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\bostan>mkdir C:\dojo
+
+C:\Users\bostan>cd /d C:\dojo
+
+C:\dojo>mkdir evidence
+
+C:\dojo>time /t
+10:01 PM
+
+C:\dojo>cd
+C:\dojo
+
+C:\dojo>time /t
+10:01 PM
+
+C:\dojo>mkdir C:\dojo\a\b\c
+
+C:\dojo>time /t
+10:01 PM
+
+C:\dojo>date /t > C:\dojo\info.txt
+
+C:\dojo>time /t
+10:02 PM
+
+C:\dojo>echo %COMPUTERNAME% >> C:\dojo\info.txt
+
+C:\dojo>type C:\dojo\info.txt
+Tue 12/08/2026
+LAB02-WINDOWS
+
+C:\dojo>echo %USERPROFILE% %COMPUTERNAME%
+C:\Users\bostan LAB02-WINDOWS
+
+C:\dojo>time /t
+10:02 PM
+
+C:\dojo>dir C:\Windows\System32\net*.exe
+ Volume in drive C is Windows
+ Volume Serial Number is 9657-7E67
+
+ Directory of C:\Windows\System32
+
+09/13/2026  11:24 PM            81,920 net.exe
+09/13/2026  11:24 PM           184,320 net1.exe
+09/13/2026  11:24 PM            49,152 netbtugc.exe
+09/13/2026  11:24 PM           102,400 netcfg.exe
+09/13/2026  11:24 PM            98,304 NetCfgNotifyObjectHost.exe
+09/13/2026  11:24 PM            57,344 NetEvtFwdr.exe
+04/01/2024  12:22 PM            36,864 NetHost.exe
+09/13/2026  11:24 PM            57,344 netiougc.exe
+09/13/2026  11:24 PM            69,632 Netplwiz.exe
+09/13/2026  11:24 PM           122,880 netsh.exe
+09/13/2026  11:24 PM            69,632 NETSTAT.EXE
+              11 File(s)        929,792 bytes
+               0 Dir(s)  55,144,132,608 bytes free
+
+C:\dojo>time /t
+10:03 PM
+
+C:\dojo>dir /b C:\Windows\System32\*.dll | find /c /v ""
+3441
+
+C:\dojo>time /t
+10:03 PM
+
+C:\dojo>ipconfig | findstr "IPv4 Gateway"
+   IPv4 Address. . . . . . . . . . . : 10.0.2.4
+   Default Gateway . . . . . . . . . : 10.0.2.1
+
+C:\dojo>time /t
+10:03 PM
+
+C:\dojo>getmac
+
+Physical Address    Transport Name
+=================== ==========================================================
+08-00-27-F0-75-77   \Device\Tcpip_{A1ECB21A-0492-4C39-A121-DD9FF54F883F}
+
+C:\dojo>time /t
+10:04 PM
+
+C:\dojo>ping -n 2 10.0.2.1
+
+Pinging 10.0.2.1 with 32 bytes of data:
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.0.2.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\dojo>time /t
+10:04 PM
+
+C:\dojo>nslookup ubuntu.com
+Server:  one.one.one.one
+Address:  1.1.1.1
+
+Non-authoritative answer:
+DNS request timed out.
+    timeout was 2 seconds.
+Name:    ubuntu.com
+Addresses:  185.125.190.21
+          185.125.190.20
+          185.125.190.29
+
+
+C:\dojo>time /t
+10:04 PM
+
+C:\dojo>tracert -d 8.8.8.8
+
+Tracing route to 8.8.8.8 over a maximum of 30 hops
+
+  1    95 ms    95 ms    95 ms  8.8.8.8
+
+Trace complete.
+
+C:\dojo>time /t
+10:05 PM
+
+C:\dojo>netstat -ano | findstr :135
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       584
+  TCP    [::]:135               [::]:0                 LISTENING       584
+
+C:\dojo>time /t
+10:05 PM
+
+C:\dojo>tasklist /fi "PID eq 1234"
+INFO: No tasks are running which match the specified criteria.
+
+C:\dojo> tasklist /fi "PID eq 584"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+svchost.exe                    584 Services                   0     13,836 K
+
+C:\dojo>time /t
+10:06 PM
+
+C:\dojo>notepad
+The system cannot execute the specified program.
+
+C:\dojo>where notepad
+C:\Windows\System32\notepad.exe
+C:\Windows\notepad.exe
+C:\Users\bostan\AppData\Local\Microsoft\WindowsApps\notepad.exe
+
+C:\dojo>C:\Windows\notepad.exe
+The system cannot execute the specified program.
+
+C:\dojo>start notepad
+The system cannot execute the specified program.
+
+C:\dojo>charmap
+
+C:\dojo>taskkill /im charmap.exe
+SUCCESS: Sent termination signal to the process "charmap.exe" with PID 6028.
+
+C:\dojo>time /t
+10:07 PM
+
+C:\dojo>tasklist /svc /fi "imagename eq svchost.exe"
+
+Image Name                     PID Services
+========================= ======== ============================================
+svchost.exe                   1000 BrokerInfrastructure, DcomLaunch, LSM,
+                                   PlugPlay, Power, SystemEventsBroker
+svchost.exe                    584 RpcEptMapper, RpcSs
+svchost.exe                   1156 Appinfo, BDESVC, iphlpsvc, LanmanServer,
+                                   Schedule, ShellHWDetection, Themes,
+                                   UserManager, UsoSvc, Winmgmt, wlidsvc,
+                                   WpnService, wuauserv
+svchost.exe                   1164 AudioEndpointBuilder, NcbService, PcaSvc,
+                                   SysMain, TextInputManagementService,
+                                   TrkWks, WdiSystemHost
+svchost.exe                   1188 CryptSvc
+svchost.exe                   1216 CoreMessagingRegistrar, DPS
+svchost.exe                   1224 Dhcp, EventLog, lmhosts, TimeBrokerSvc
+svchost.exe                   1372 AppIDSvc, wscsvc
+svchost.exe                   1516 CDPSvc, DispBrokerDesktopSvc, FontCache,
+                                   LicenseManager, nsi
+svchost.exe                   1524 ProfSvc
+svchost.exe                   1608 netprofm
+svchost.exe                   1848 Dnscache
+svchost.exe                   2032 EventSystem
+svchost.exe                   2088 StateRepository
+svchost.exe                   2132 lfsvc, SENS
+svchost.exe                   2200 WinHttpAutoProxySvc
+svchost.exe                   2272 Audiosrv
+svchost.exe                   2356 DusmSvc
+svchost.exe                   2364 Wcmsvc
+svchost.exe                   2508 BFE, mpssvc
+svchost.exe                   2588 LanmanWorkstation
+svchost.exe                   2732 AppXSvc, ClipSVC
+svchost.exe                   2864 camsvc
+svchost.exe                   2872 DiagTrack
+svchost.exe                   2976 WSAIFabricSvc
+svchost.exe                   3824 RmSvc
+svchost.exe                   4036 webthreatdefsvc
+svchost.exe                   1756 CDPUserSvc_3fa5d, WpnUserService_3fa5d
+svchost.exe                   3412 webthreatdefusersvc_3fa5d
+svchost.exe                   1440 TokenBroker
+svchost.exe                   4772 cbdhsvc_3fa5d
+svchost.exe                   5080 UdkUserSvc_3fa5d
+svchost.exe                   7748 DoSvc
+svchost.exe                   7864 StorSvc
+svchost.exe                    312 SSDPSRV
+svchost.exe                   8712 InventorySvc
+svchost.exe                   9152 W32Time
+svchost.exe                   3960 whesvc
+svchost.exe                   7440 InstallService
+svchost.exe                   1664 NgcCtnrSvc
+svchost.exe                   2384 wuqisvc
+svchost.exe                   3908 WaaSMedicSvc
+svchost.exe                   8748 gpsvc
+
+C:\dojo>time /t
+10:08 PM
+
+C:\dojo>forfiles /? | more
+
+FORFILES [/P pathname] [/M searchmask] [/S]
+         [/C command] [/D [+ | -] {MM/dd/yyyy | dd}]
+
+Description:
+    Selects a file (or set of files) and executes a
+    command on that file. This is helpful for batch jobs.
+
+Parameter List:
+    /P    pathname      Indicates the path to start searching.
+                        The default folder is the current working
+                        directory (.).
+
+    /M    searchmask    Searches files according to a searchmask.
+                        The default searchmask is '*' .
+
+    /S                  Instructs forfiles to recurse into
+                        subdirectories. Like "DIR /S".
+
+    /C    command       Indicates the command to execute for each file.
+                        Command strings should be wrapped in double
+                        quotes.
+
+                        The default command is "cmd /c echo @file".
+
+                        The following variables can be used in the
+                        command string:
+                        @file    - returns the name of the file.
+                        @fname   - returns the file name without
+                                   extension.
+                        @ext     - returns only the extension of the
+                                   file.
+                        @path    - returns the full path of the file.
+                        @relpath - returns the relative path of the
+                                   file.
+                        @isdir   - returns "TRUE" if a file type is
+                                   a directory, and "FALSE" for files.
+                        @fsize   - returns the size of the file in
+                                   bytes.
+                        @fdate   - returns the last modified date of the
+                                   file.
+                        @ftime   - returns the last modified time of the
+                                   file.
+
+                        To include special characters in the command
+                        line, use the hexadecimal code for the character
+                        in 0xHH format (ex. 0x09 for tab). Internal
+                        CMD.exe commands should be preceded with
+                        "cmd /c".
+
+    /D    date          Selects files with a last modified date greater
+                        than or equal to (+), or less than or equal to
+                        (-), the specified date using the
+                        "MM/dd/yyyy" format; or selects files with a
+                        last modified date greater than or equal to (+)
+                        the current date plus "dd" days, or less than or
+                        equal to (-) the current date minus "dd" days. A
+                        valid "dd" number of days can be any number in
+                        the range of 0 - 32768.
+                        "+" is taken as default sign if not specified.
+
+    /?                  Displays this help message.
+
+Examples:
+    FORFILES /?
+    FORFILES
+    FORFILES /P C:\WINDOWS /S /M DNS*.*
+    FORFILES /S /M *.txt /C "cmd /c type @file | more"
+    FORFILES /P C:\ /S /M *.bat
+    FORFILES /D -30 /M *.exe
+             /C "cmd /c echo @path 0x09 was changed 30 days ago"
+    FORFILES /D 01/01/2001
+             /C "cmd /c echo @fname is new since Jan 1st 2001"
+    FORFILES /D +12/8/2026 /C "cmd /c echo @fname is new today"
+    FORFILES /M *.exe /D +1
+    FORFILES /S /M *.doc /C "cmd /c echo @fsize"
+    FORFILES /M *.txt /C "cmd /c if @isdir==FALSE notepad.exe @file"
+
+
+C:\dojo> forfiles /p C:\Windows\Logs /s /d +12/01/2026 /c "cmd /c echo @fdate @path"
+
+12/8/2026 "C:\Windows\Logs\IsolationSession.log"
+12/8/2026 "C:\Windows\Logs\MeasuredBoot"
+12/8/2026 "C:\Windows\Logs\SIH"
+12/8/2026 "C:\Windows\Logs\StorGroupPolicy.log"
+12/8/2026 "C:\Windows\Logs\waasmedic"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate"
+12/8/2026 "C:\Windows\Logs\CBS\CBS.log"
+12/8/2026 "C:\Windows\Logs\DISM\dism.log"
+ERROR: Access is denied for "C:\Windows\Logs\MeasuredBoot\".
+12/8/2026 "C:\Windows\Logs\NetSetup\service.0.etl"
+12/8/2026 "C:\Windows\Logs\SIH\SIH.20261208.215752.682.1.etl"
+ERROR: Access is denied for "C:\Windows\Logs\Telephony\".
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_165720_933.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_170337_978.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_170528_743.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.1.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.2.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.3.etl"
+
+C:\dojo>time /t
+10:09 PM
+
+C:\dojo>robocopy /? | more
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 8, 2026 10:09:44 PM
+              Usage :: ROBOCOPY source destination [file [file]...] [options]
+
+             source :: Source Directory (drive:\path or \\server\share\path).
+        destination :: Destination Dir  (drive:\path or \\server\share\path).
+               file :: File(s) to copy  (names/wildcards: default is "*.*").
+
+::
+:: Copy options :
+::
+                 /S :: copy Subdirectories, but not empty ones.
+                 /E :: copy subdirectories, including Empty ones.
+             /LEV:n :: only copy the top n LEVels of the source directory tree.
+
+                 /Z :: copy files in restartable mode.
+                 /B :: copy files in Backup mode.
+                /ZB :: use restartable mode; if access denied use Backup mode.
+                 /J :: copy using unbuffered I/O (recommended for large files).
+            /EFSRAW :: copy all encrypted files in EFS RAW mode.
+
+  /COPY:copyflag[s] :: what to COPY for files (default is /COPY:DAT).
+                       (copyflags : D=Data, A=Attributes, T=Timestamps, X=Skip alt data streams (X ignored if /B or /ZB).
+                       (S=Security=NTFS ACLs, O=Owner info, U=aUditing info).
+
+
+               /SEC :: copy files with SECurity (equivalent to /COPY:DATS).
+           /COPYALL :: COPY ALL file info (equivalent to /COPY:DATSOU).
+            /NOCOPY :: COPY NO file info (useful with /PURGE).
+            /SECFIX :: FIX file SECurity on all files, even skipped files.
+            /TIMFIX :: FIX file TIMes on all files, even skipped files.
+
+             /PURGE :: delete dest files/dirs that no longer exist in source.
+               /MIR :: MIRror a directory tree (equivalent to /E plus /PURGE).
+
+               /MOV :: MOVe files (delete from source after copying).
+              /MOVE :: MOVE files AND dirs (delete from source after copying).
+
+     /A+:[RASHCNET] :: add the given Attributes to copied files.
+     /A-:[RASHCNETO]:: remove the given Attributes from copied files.
+
+            /CREATE :: CREATE directory tree and zero-length files only.
+               /FAT :: create destination files using 8.3 FAT file names only.
+               /256 :: turn off very long path (> 256 characters) support.
+
+             /MON:n :: MONitor source; run again when more than n changes seen.
+             /MOT:m :: MOnitor source; run again in m minutes Time, if changed.
+
+      /RH:hhmm-hhmm :: Run Hours - times when new copies may be started.
+                /PF :: check run hours on a Per File (not per pass) basis.
+
+             /IPG:n :: Inter-Packet Gap (ms), to free bandwidth on slow lines.
+
+                /SJ :: copy Junctions as junctions instead of as the junction targets.
+                /SL :: copy Symbolic Links as links instead of as the link targets.
+
+            /MT[:n] :: Do multi-threaded copies with n threads (default 8).
+                       n must be at least 1 and not greater than 128.
+                       This option is incompatible with the /IPG and /EFSRAW options.
+                       Redirect output using /LOG option for better performance.
+
+ /DCOPY:copyflag[s] :: what to COPY for directories (default is /DCOPY:DA).
+                       (copyflags : D=Data, A=Attributes, T=Timestamps, E=EAs, X=Skip alt data streams).
+
+           /NODCOPY :: COPY NO directory info (by default /DCOPY:DA is done).
+
+         /NOOFFLOAD :: copy files without using the Windows Copy Offload mechanism.
+
+          /COMPRESS :: Request network compression during file transfer, if applicable.
+
+      /SPARSE[:Y/N] :: Enable or disable retaining the sparse state during copy.
+
+           /NOCLONE :: Do not attempt block cloning as an optimization.
+::
+:: Copy File Throttling Options :
+::
+  /IoMaxSize:n[KMG] :: Requested max i/o size per {read,write} cycle, in n [KMG] bytes.
+
+     /IoRate:n[KMG] :: Requested i/o rate, in n [KMG] bytes per second.
+
+  /Threshold:n[KMG] :: File size threshold for throttling, in n [KMG] bytes (see Remarks).
+
+::
+:: File Selection Options :
+::
+                 /A :: copy only files with the Archive attribute set.
+                 /M :: copy only files with the Archive attribute and reset it.
+    /IA:[RASHCNETO] :: Include only files with any of the given Attributes set.
+    /XA:[RASHCNETO] :: eXclude files with any of the given Attributes set.
+
+ /XF file [file]... :: eXclude Files matching given names/paths/wildcards.
+ /XD dirs [dirs]... :: eXclude Directories matching given names/paths.
+
+                /XC :: eXclude Changed files.
+                /XN :: eXclude Newer files.
+                /XO :: eXclude Older files.
+                /XX :: eXclude eXtra files and directories.
+                /XL :: eXclude Lonely files and directories.
+                /IS :: Include Same files.
+                /IT :: Include Tweaked files.
+
+             /MAX:n :: MAXimum file size - exclude files bigger than n bytes.
+             /MIN:n :: MINimum file size - exclude files smaller than n bytes.
+
+          /MAXAGE:n :: MAXimum file AGE - exclude files older than n days/date.
+          /MINAGE:n :: MINimum file AGE - exclude files newer than n days/date.
+          /MAXLAD:n :: MAXimum Last Access Date - exclude files unused since n.
+          /MINLAD:n :: MINimum Last Access Date - exclude files used since n.
+                       (If n < 1900 then n = n days, else n = YYYYMMDD date).
+
+               /FFT :: assume FAT File Times (2-second granularity).
+               /DST :: compensate for one-hour DST time differences.
+
+                /XJ :: eXclude symbolic links (for both files and directories) and Junction points.
+               /XJD :: eXclude symbolic links for Directories and Junction points.
+               /XJF :: eXclude symbolic links for Files.
+
+                /IM :: Include Modified files (differing change times).
+::
+:: Retry Options :
+::
+               /R:n :: number of Retries on failed copies: default 1 million.
+               /W:n :: Wait time between retries: default is 30 seconds.
+
+               /REG :: Save /R:n and /W:n in the Registry as default settings.
+
+               /TBD :: Wait for sharenames To Be Defined (retry error 67).
+
+               /LFSM :: Operate in low free space mode, enabling copy pause and resume (see Remarks).
+
+        /LFSM:n[KMG] :: /LFSM, specifying the floor size in n [K:kilo,M:mega,G:giga] bytes.
+
+::
+:: Logging Options :
+::
+                 /L :: List only - don't copy, timestamp or delete any files.
+                 /X :: report all eXtra files, not just those selected.
+                 /V :: produce Verbose output, showing skipped files.
+                /TS :: include source file Time Stamps in the output.
+                /FP :: include Full Pathname of files in the output.
+             /BYTES :: Print sizes as bytes.
+
+                /NS :: No Size - don't log file sizes.
+                /NC :: No Class - don't log file classes.
+               /NFL :: No File List - don't log file names.
+               /NDL :: No Directory List - don't log directory names.
+
+                /NP :: No Progress - don't display percentage copied.
+               /ETA :: show Estimated Time of Arrival of copied files.
+
+          /LOG:file :: output status to LOG file (overwrite existing log).
+         /LOG+:file :: output status to LOG file (append to existing log).
+
+       /UNILOG:file :: output status to LOG file as UNICODE (overwrite existing log).
+      /UNILOG+:file :: output status to LOG file as UNICODE (append to existing log).
+
+               /TEE :: output to console window, as well as the log file.
+
+               /NJH :: No Job Header.
+               /NJS :: No Job Summary.
+
+           /UNICODE :: output status as UNICODE.
+
+::
+:: Job Options :
+::
+       /JOB:jobname :: take parameters from the named JOB file.
+      /SAVE:jobname :: SAVE parameters to the named job file
+              /QUIT :: QUIT after processing command line (to view parameters).
+              /NOSD :: NO Source Directory is specified.
+              /NODD :: NO Destination Directory is specified.
+                /IF :: Include the following Files.
+
+::
+:: Remarks :
+::
+       Using /PURGE or /MIR on the root directory of the volume formerly caused
+       robocopy to apply the requested operation on files inside the System
+       Volume Information directory as well. This is no longer the case; if
+       either is specified, robocopy will skip any files or directories with that
+       name in the top-level source and destination directories of the copy session.
+
+       The modified files classification applies only when both source
+       and destination filesystems support change timestamps (e.g., NTFS)
+       and the source and destination files have different change times but are
+       otherwise the same. These files are not copied by default; specify /IM
+       to include them.
+
+       The /DCOPY:E flag requests that extended attribute copying should be
+       attempted for directories. Note that currently robocopy will continue
+       if a directory's EAs could not be copied. This flag is also not included
+       in /COPYALL.
+
+       If either /IoMaxSize or /IoRate are specified, robocopy will enable
+       copy file throttling (the purpose being to reduce system load).
+       Both may be adjusted to allowable or optimal values; i.e., both
+       specify desired copy parameters, but the system and robocopy are
+       allowed to adjust them to reasonable/allowed values as necessary.
+       If /Threshold is also used, it specifies a minimum file size for
+       engaging throttling; files below that size will not be throttled.
+       Values for all three parameters may be followed by an optional suffix
+       character from the set [KMG] (kilo, mega, giga).
+
+       Using /LFSM requests robocopy to operate in 'low free space mode'.
+       In this mode, robocopy will pause whenever a file copy would cause the
+       destination volume's free space to go below a 'floor' value, which
+       can be explicitly specified by the LFSM:n[KMG] form of the flag.
+       If /LFSM is specified with no explicit floor value, the floor is set to
+       ten percent of the destination volume's size.
+       Low free space mode is incompatible with /MT and /EFSRAW.
+
+
+C:\dojo>robocopy C:\dojo C:\dojo-copy /MIR /XF *.txt /LOG:C:\dojo-robocopy.log
+
+2026/12/08 22:09:56 ERROR 5 (0x00000005) Opening Log File C:\dojo-robocopy.log
+Access is denied.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 8, 2026 10:09:56 PM
+   Source - C:\dojo\
+     Dest - C:\dojo-copy\
+
+    Files :
+Exc Files : *.txt
+
+  Options : /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+ERROR : Invalid Parameter #6 : "/LOG:C:\dojo-robocopy.log"
+
+       Simple Usage :: ROBOCOPY source destination /MIR
+
+             source :: Source Directory (drive:\path or \\server\share\path).
+        destination :: Destination Dir  (drive:\path or \\server\share\path).
+               /MIR :: Mirror a complete directory tree.
+
+    For more usage information run ROBOCOPY /?
+
+
+****  /MIR can DELETE files as well as copy them !
+
+C:\dojo>type C:\dojo-robocopy.log
+The system cannot find the file specified.
+
+C:\dojo>robocopy C:\dojo C:\dojo-copy /MIR /XF *.txt /LOG:C:\dojo-robocopy.log
+
+2026/12/08 22:10:20 ERROR 5 (0x00000005) Opening Log File C:\dojo-robocopy.log
+Access is denied.
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 8, 2026 10:10:20 PM
+   Source - C:\dojo\
+     Dest - C:\dojo-copy\
+
+    Files :
+Exc Files : *.txt
+
+  Options : /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+ERROR : Invalid Parameter #6 : "/LOG:C:\dojo-robocopy.log"
+
+       Simple Usage :: ROBOCOPY source destination /MIR
+
+             source :: Source Directory (drive:\path or \\server\share\path).
+        destination :: Destination Dir  (drive:\path or \\server\share\path).
+               /MIR :: Mirror a complete directory tree.
+
+    For more usage information run ROBOCOPY /?
+
+
+****  /MIR can DELETE files as well as copy them !
+
+C:\dojo>robocopy C:\dojo C:\dojo-copy /MIR /XF *.txt /LOG:%USERPROFILE%\dojo-robocopy.log
+
+ Log File : C:\Users\bostan\dojo-robocopy.log
+
+C:\dojo>type %USERPROFILE%\dojo-robocopy.log
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 8, 2026 10:10:46 PM
+   Source : C:\dojo\
+     Dest : C:\dojo-copy\
+
+    Files : *.*
+
+Exc Files : *.txt
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+          New Dir          1    C:\dojo\
+          New Dir          0    C:\dojo\a\
+          New Dir          0    C:\dojo\a\b\
+          New Dir          0    C:\dojo\a\b\c\
+          New Dir          0    C:\dojo\evidence\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         5         5         0         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :        33         0        33         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, December 8, 2026 10:10:46 PM
+
+
+C:\dojo>dir /s /b C:\dojo-copy
+C:\dojo-copy\a
+C:\dojo-copy\evidence
+C:\dojo-copy\a\b
+C:\dojo-copy\a\b\c
+
+C:\dojo>dir
+ Volume in drive C is Windows
+ Volume Serial Number is 9657-7E67
+
+ Directory of C:\dojo
+
+12/08/2026  10:01 PM    <DIR>          .
+12/08/2026  10:01 PM    <DIR>          a
+12/08/2026  10:01 PM    <DIR>          evidence
+12/08/2026  10:02 PM                33 info.txt
+               1 File(s)             33 bytes
+               3 Dir(s)  54,870,347,776 bytes free
+
+C:\dojo>
+C:\dojo>
+C:\dojo>time /t
+10:11 PM
+
+C:\dojo>systeminfo | find "System Boot Time"
+System Boot Time:              12/8/2026, 9:57:03 PM
+
+C:\dojo>time /t
+10:11 PM
+
+C:\dojo>sfc /verifyonly
+
+You must be an administrator running a console session in order to
+use the sfc utility.
+
+C:\dojo>echo === 13: who listens on port 135 === >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>netstat -ano | findstr :135 >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>echo === 16: svchost.exe and the services inside it === >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>tasklist /svc /fi "imagename eq svchost.exe" >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>echo === 17: files in C:\Windows\Logs changed in the last 7 days === >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>forfiles /p C:\Windows\Logs /s /d +12/01/2026 /c "cmd /c echo @fdate @path" >> C:\dojo\evidence\output-for-five-hardest.txt
+ERROR: Access is denied for "C:\Windows\Logs\MeasuredBoot\".
+ERROR: Access is denied for "C:\Windows\Logs\Telephony\".
+
+C:\dojo>echo === 19: robocopy mirror C:\dojo to C:\dojo-copy without *.txt, with a log === >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>type %USERPROFILE%\dojo-robocopy.log >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\dojo>

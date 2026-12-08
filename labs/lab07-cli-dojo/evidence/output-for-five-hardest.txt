@@ -1,0 +1,121 @@
+=== 13: who listens on port 135 ===
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       584
+  TCP    [::]:135               [::]:0                 LISTENING       584
+=== 16: svchost.exe and the services inside it ===
+
+Image Name                     PID Services
+========================= ======== ============================================
+svchost.exe                   1000 BrokerInfrastructure, DcomLaunch, LSM,
+                                   PlugPlay, Power, SystemEventsBroker
+svchost.exe                    584 RpcEptMapper, RpcSs
+svchost.exe                   1156 Appinfo, BDESVC, iphlpsvc, LanmanServer,
+                                   NetSetupSvc, Schedule, ShellHWDetection,
+                                   Themes, UserManager, UsoSvc, Winmgmt,
+                                   WpnService, wuauserv
+svchost.exe                   1164 AudioEndpointBuilder,
+                                   DisplayEnhancementService, NcbService,
+                                   PcaSvc, SysMain,
+                                   TextInputManagementService, TrkWks,
+                                   WdiSystemHost
+svchost.exe                   1188 CryptSvc
+svchost.exe                   1216 CoreMessagingRegistrar, DPS
+svchost.exe                   1224 Dhcp, EventLog, lmhosts, TimeBrokerSvc
+svchost.exe                   1372 AppIDSvc, wscsvc
+svchost.exe                   1516 CDPSvc, DispBrokerDesktopSvc, FontCache,
+                                   LicenseManager, nsi
+svchost.exe                   1524 ProfSvc
+svchost.exe                   1608 netprofm
+svchost.exe                   1848 Dnscache
+svchost.exe                   2032 EventSystem
+svchost.exe                   2088 StateRepository
+svchost.exe                   2132 lfsvc, SENS
+svchost.exe                   2200 WinHttpAutoProxySvc
+svchost.exe                   2272 Audiosrv
+svchost.exe                   2356 DusmSvc
+svchost.exe                   2364 Wcmsvc
+svchost.exe                   2508 BFE, mpssvc
+svchost.exe                   2588 LanmanWorkstation
+svchost.exe                   2732 AppXSvc, ClipSVC
+svchost.exe                   2864 camsvc
+svchost.exe                   2872 DiagTrack
+svchost.exe                   2976 WSAIFabricSvc
+svchost.exe                   3824 RmSvc
+svchost.exe                   4036 webthreatdefsvc
+svchost.exe                   1756 CDPUserSvc_3fa5d, WpnUserService_3fa5d
+svchost.exe                   3412 webthreatdefusersvc_3fa5d
+svchost.exe                   1440 TokenBroker
+svchost.exe                   4772 cbdhsvc_3fa5d
+svchost.exe                   5080 UdkUserSvc_3fa5d
+svchost.exe                   7748 DoSvc
+svchost.exe                   7864 StorSvc
+svchost.exe                    312 SSDPSRV
+svchost.exe                   8712 InventorySvc
+svchost.exe                   9152 W32Time
+svchost.exe                   3960 whesvc
+svchost.exe                   7440 InstallService
+svchost.exe                   2384 wuqisvc
+svchost.exe                   8332 gpsvc
+svchost.exe                   8112 WaaSMedicSvc
+=== 17: files in C:\Windows\Logs changed in the last 7 days ===
+
+12/8/2026 "C:\Windows\Logs\IsolationSession.log"
+12/8/2026 "C:\Windows\Logs\MeasuredBoot"
+12/8/2026 "C:\Windows\Logs\SIH"
+12/8/2026 "C:\Windows\Logs\StorGroupPolicy.log"
+12/8/2026 "C:\Windows\Logs\waasmedic"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate"
+12/8/2026 "C:\Windows\Logs\CBS\CBS.log"
+12/8/2026 "C:\Windows\Logs\DISM\dism.log"
+12/8/2026 "C:\Windows\Logs\NetSetup\service.0.etl"
+12/8/2026 "C:\Windows\Logs\SIH\SIH.20261208.215752.682.1.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_165720_933.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_170337_978.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_170528_743.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_171231_215.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_171651_012.etl"
+12/8/2026 "C:\Windows\Logs\waasmedic\waasmedic.20261208_172222_186.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.1.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.2.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.3.etl"
+12/8/2026 "C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261208.215756.627.4.etl"
+=== 19: robocopy mirror C:\dojo to C:\dojo-copy without *.txt, with a log ===
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 8, 2026 10:10:46 PM
+   Source : C:\dojo\
+     Dest : C:\dojo-copy\
+
+    Files : *.*
+
+Exc Files : *.txt
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+          New Dir          1    C:\dojo\
+          New Dir          0    C:\dojo\a\
+          New Dir          0    C:\dojo\a\b\
+          New Dir          0    C:\dojo\a\b\c\
+          New Dir          0    C:\dojo\evidence\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         5         5         0         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :        33         0        33         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, December 8, 2026 10:10:46 PM
+
+=== 20: sfc verify only ===
+
+Beginning system scan.  This process will take some time.
+
+Beginning verification phase of system scan.
+Verification 100% complete.
+
+Windows Resource Protection did not find any integrity violations.

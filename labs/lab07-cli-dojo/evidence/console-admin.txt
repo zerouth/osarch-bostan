@@ -1,0 +1,25 @@
+Microsoft Windows [Version 10.0.26300.9457]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>systeminfo | find "System Boot Time"
+System Boot Time:              12/8/2026, 9:57:03 PM
+
+C:\Windows\System32>time /t
+10:12 PM
+
+C:\Windows\System32>sfc /verifyonly
+
+Beginning system scan.  This process will take some time.
+
+Beginning verification phase of system scan.
+Verification 100% complete.
+
+Windows Resource Protection did not find any integrity violations.
+
+C:\Windows\System32> time /t
+10:18 PM
+
+C:\Windows\System32>echo === 20: sfc verify only === >> C:\dojo\evidence\output-for-five-hardest.txt
+
+C:\Windows\System32>sfc /verifyonly >> C:\dojo\evidence\output-for-five-hardest.txt
+
