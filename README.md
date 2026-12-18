@@ -34,7 +34,7 @@
 | :--- | :--- | :--- | :--- |
 | 1 | VM build document | [tickets/ticket1-vm-build-doc](tickets/ticket1-vm-build-doc) | Submitted |
 | 2 | Office hardware specification | [tickets/ticket2-office-spec](tickets/ticket2-office-spec) | Submitted |
-| 3 | Network fault diagnosis | [tickets/ticket3-network-fault](tickets/ticket3-network-fault) | |
+| 3 | Network fault diagnosis | [tickets/ticket3-network-fault](tickets/ticket3-network-fault) | Submitted (pair with Nurbolat Adilkhan) |
 | 4 | HR staff report script | [tickets/ticket4-hr-csv](tickets/ticket4-hr-csv) | |
 | 5 | Onboarding and offboarding | [tickets/ticket5-onboarding](tickets/ticket5-onboarding) | |
 
@@ -60,5 +60,6 @@ Week __ — ____ : [tools/____.md](tools)
 | Lab 6 | Claude | Step-by-step guidance for the commands, troubleshooting (stress-ng SIGILL, guest freezes without swap), README structure and wording |
 | Ticket 2 | Claude | Collecting Shop.kz prices, compatibility checks on PCPartPicker, builds.md / README structure and wording |
 | Lab 7 | Claude | Which command or switch to use for each challenge, reading the errors (Notepad, robocopy log, sfc), README structure and wording |
+| Ticket 3 | Claude | Reading the command output layer by layer and suggesting the next check, formatting transcript-linux.md rows from my real commands and output, README / explanation.md wording |
 
 Declaring this costs nothing. Not declaring it, when it comes up at the defence, costs the assignment.
