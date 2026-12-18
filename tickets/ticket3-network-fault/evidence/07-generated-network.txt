@@ -1,3 +1,4 @@
+$ sudo cat /run/systemd/network/10-netplan-enp0s3.network 2>&1
 [Match]
 Name=enp0s3
 

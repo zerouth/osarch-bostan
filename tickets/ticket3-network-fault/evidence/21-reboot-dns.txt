@@ -1,3 +1,4 @@
+$ ping -c 4 google.com 2>&1   (after reboot)
 PING google.com (172.217.20.174) 56(84) bytes of data.
 64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=1 ttl=64 time=81.2 ms
 64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=2 ttl=64 time=111 ms

@@ -1,2 +1,3 @@
+$ sudo ip link set enp0s3 up ; sleep 5; ip -br addr 2>&1
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
 enp0s3           DOWN           

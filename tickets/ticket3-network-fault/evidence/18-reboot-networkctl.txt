@@ -1,3 +1,4 @@
+$ networkctl status enp0s3 2>&1 | head -20   (after reboot)
 ● 2: enp0s3
                    Link File: /usr/lib/systemd/network/99-default.link
                 Network File: /run/systemd/network/10-netplan-enp0s3.network

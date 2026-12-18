@@ -1,3 +1,4 @@
+$ ping -c 4 8.8.8.8 2>&1   (after reboot)
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=288 ms
 64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=93.9 ms
