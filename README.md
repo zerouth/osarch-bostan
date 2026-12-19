@@ -51,6 +51,8 @@ Week __ — ____ : [tools/____.md](tools)
 | Assignment | Tool | What for |
 | :--- | :--- | :--- |
 | Ticket 1 | Gemini | Support engineer ticket analysis, structuring build documentation for non-IT users |
+| Ticket 2 | Claude | Collecting Shop.kz prices, compatibility checks on PCPartPicker, builds.md / README structure and wording |
+| Ticket 3 | Claude | Reading the command output layer by layer and suggesting the next check, formatting transcript-linux.md rows from my real commands and output, README / explanation.md wording |
 | Lab 0 | Gemini | Command explanations, README structure and wording |
 | Lab 1 | Gemini | Step-by-step VM setup guidance, README structure and wording |
 | Lab 2 | Gemini | Windows guest and NAT network setup guidance, README structure and wording |
@@ -58,8 +60,7 @@ Week __ — ____ : [tools/____.md](tools)
 | Lab 4 | Claude | Step-by-step guidance for the commands, troubleshooting (stopped apt job), README structure and wording |
 | Lab 5 | Claude | Step-by-step guidance for the commands, byte-level diagnosis check, README structure and wording |
 | Lab 6 | Claude | Step-by-step guidance for the commands, troubleshooting (stress-ng SIGILL, guest freezes without swap), README structure and wording |
-| Ticket 2 | Claude | Collecting Shop.kz prices, compatibility checks on PCPartPicker, builds.md / README structure and wording |
 | Lab 7 | Claude | Which command or switch to use for each challenge, reading the errors (Notepad, robocopy log, sfc), README structure and wording |
-| Ticket 3 | Claude | Reading the command output layer by layer and suggesting the next check, formatting transcript-linux.md rows from my real commands and output, README / explanation.md wording |
+
 
 Declaring this costs nothing. Not declaring it, when it comes up at the defence, costs the assignment.
