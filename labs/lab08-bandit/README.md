@@ -24,7 +24,7 @@ Every level started with the same connection: `ssh banditN@bandit.labs.overthewi
 | 11 → 12 | `tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt` | Every letter is rotated by 13 positions (ROT13), so `tr` maps each letter back by the same 13. |
 | 12 → 13 | `xxd -r data.txt > data`, then a loop: `file` → `gunzip` / `bunzip2` / `tar xf` until `ASCII text` | The file is a hexdump of a file compressed many times, so I reversed the hexdump and then used `file` before every step to choose the right unpacker. |
 
-Level 12 details. I worked in a temporary folder (`cd "$(mktemp -d)"`), because the home folder on the server is read-only. After `xxd -r`, `file` showed these layers in order: gzip → bzip2 → gzip → tar → tar → bzip2 → tar → gzip → ASCII text. Nine layers, so instead of typing nine rounds by hand I used one loop:
+Level 12 details. I worked in a temporary folder (`cd "$(mktemp -d)"`), because I cannot write to my home folder on the server. After `xxd -r`, `file` showed these layers in order: gzip → bzip2 → gzip → tar → tar → bzip2 → tar → gzip → ASCII text. That is eight compressed layers before the text, so instead of typing eight rounds by hand I used one loop:
 
 ```bash
 while true; do t=$(file -b data); echo ">> $t"; case "$t" in
@@ -55,13 +55,13 @@ All three messages go to standard error (`>&2`) and exit with a non-zero code. T
 ## What did not work the first time
 
 - **Level 2:** I typed `cat ./` and pressed Enter instead of Tab, and got `cat: ./: Is a directory`. `./` alone is the current folder, not a file. I then typed the full name in quotes.
-- **Level 11:** I ran `cat >> ~/bandit-private.txt` to save the next password while I was still logged in to the Bandit server, and got `Permission denied`: the server's home folder is read-only and is not my private file. I typed `exit` first, checked that the prompt said `bostan@Innotech`, and saved it there.
+- **Level 11:** I ran `cat >> ~/bandit-private.txt` to save the next password while I was still logged in to the Bandit server, and got `Permission denied`: I cannot write to the home folder on the server, and it is not my private file anyway. I typed `exit` first, checked that the prompt said `bostan@Innotech`, and saved it there.
 - **Saving passwords:** once I copied a command from my notes after copying a password, so the clipboard held the command and I pasted that instead of the password. After that I typed short commands by hand and copied the password last.
 
 ## Evidence
 
 - [evidence/script-run-no-argument.txt](evidence/script-run-no-argument.txt): the refusal. With no argument the script prints the usage line and exits with code 1.
-- [evidence/script-run-level-5.txt](evidence/script-run-level-5.txt): a real run, `./scripts/bandit.sh 5`, recorded with `script`; it logs in and `whoami` answers `bandit5`. The password prompt stays empty because `script` does not record input typed at a password prompt.
+- [evidence/script-run-level-5.txt](evidence/script-run-level-5.txt): a real run, `./scripts/bandit.sh 5`, recorded with `script`; it logs in and `whoami` answers `bandit5`. The password prompt line stays empty: SSH does not echo the password to the screen, and `script` records only what appears on the screen.
 - [evidence/script-run-level-0.txt](evidence/script-run-level-0.txt): a second level, `./scripts/bandit.sh 0`; `whoami` answers `bandit0` (the brief asks for two different levels).
 - [evidence/shellcheck-clean.txt](evidence/shellcheck-clean.txt): `shellcheck scripts/bandit.sh` prints nothing and exits with code 0, so there are no findings.
 
