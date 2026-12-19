@@ -20,7 +20,7 @@
 | 5 | Encoding forensics | [labs/lab05-encoding](labs/lab05-encoding) | Submitted |
 | 6 | Live processes and memory pressure | [labs/lab06-processes](labs/lab06-processes) | Submitted |
 | 7 | CLI dojo | [labs/lab07-cli-dojo](labs/lab07-cli-dojo) | Submitted |
-| 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | |
+| 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | Submitted |
 | 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | |
 | 10 | The fleet report | [labs/lab10-pipeline](labs/lab10-pipeline) | |
 | 11 | One tool, two shells | [labs/lab11-two-shells](labs/lab11-two-shells) | |
@@ -61,6 +61,7 @@ Week __ — ____ : [tools/____.md](tools)
 | Lab 5 | Claude | Step-by-step guidance for the commands, byte-level diagnosis check, README structure and wording |
 | Lab 6 | Claude | Step-by-step guidance for the commands, troubleshooting (stress-ng SIGILL, guest freezes without swap), README structure and wording |
 | Lab 7 | Claude | Which command or switch to use for each challenge, reading the errors (Notepad, robocopy log, sfc), README structure and wording |
+| Lab 8 | Claude | Hints for which command fits each Bandit level, the level 12 unpacking loop, help writing and checking bandit.sh, README structure and wording |
 
 
 Declaring this costs nothing. Not declaring it, when it comes up at the defence, costs the assignment.
