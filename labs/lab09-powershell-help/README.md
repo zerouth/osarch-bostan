@@ -2,108 +2,108 @@
 
 Pair: solo (Bostan Temirlan) · Date: 26.12.2026 · Started 20:15 (Almaty time)
 
-Machine: VM "Windows" (hostname WIN-BOSTAN, Windows 11 Pro, build 10.0.26300, 2048 MB RAM). Questions: PowerShell 7.7.1. CMD part: `cmd.exe`.
+Machine: VM "Windows" (hostname WIN-BOSTAN, Windows 11 Pro, build 10.0.26300, 2048 MB RAM). The questions are done in PowerShell 7.7.1 and the last part in `cmd.exe`.
 
-Before the questions I ran `Update-Help -UICulture en-US -ErrorAction SilentlyContinue` and checked it with `Get-Help Get-Process -Examples`, which showed ten numbered examples. Every path below is in [evidence/help-session.txt](evidence/help-session.txt) under the same question number.
+Before starting the transcript I ran `Update-Help -UICulture en-US -ErrorAction SilentlyContinue`. Then `Get-Help Get-Process -Examples` showed ten examples, so the help was installed. The commands from every path are in [evidence/help-session.txt](evidence/help-session.txt) under the same question number. The second half of Q10 is at the end of that file, under `# Q10 again`.
 
 ## The fifteen questions
 
 ### Q1 — stop a service
-**Answer:** `Stop-Service`. The parameter `-Force` stops it "even if that service has dependent services".  
+**Answer:** `Stop-Service`. With `-Force` it stops a service "even if that service has dependent services".  
 **Path:** `Get-Command -Verb Stop` → `Get-Command *service*` → `Get-Help Stop-Service -Examples` → `Get-Help Stop-Service -Parameter Force`  
-**Note:** `-Verb Stop` alone listed 18 commands. Searching by the word "service" showed the whole family together.
+**Note:** `-Verb Stop` gave 18 commands, most of them about other things. `*service*` was a better search.
 
 ### Q2 — list a folder and its subfolders
-**Answer:** `Get-ChildItem`, with `-Recurse`. I ran `Get-ChildItem labs\lab09-powershell-help -Recurse`, and it also listed the `evidence` subfolder.  
-**Path:** `Get-Command *child*` → `Get-Help Get-ChildItem -Examples` → `Get-Help Get-ChildItem -Parameter Recurse`  
+**Answer:** `Get-ChildItem`, and `-Recurse` makes it go into every subfolder. I ran `Get-ChildItem labs\lab09-powershell-help -Recurse` and it listed the `evidence` folder too.  
+**Path:** `Get-Command *child*` → `Get-Help Get-ChildItem -Examples` → `Get-Help Get-ChildItem -Parameter Recurse`
 
 ### Q3 — hidden files
-**Answer:** `-Force` shows hidden items together with the normal ones. There is more than one way: `-Hidden` shows only the hidden items, and `-Attributes Hidden` (short form `H`) also selects them.  
-**Path:** `Get-ChildItem $HOME` (no AppData in the list) → `Get-Help Get-ChildItem -Parameter Force` → `Get-ChildItem $HOME -Force` (AppData appears) → `Get-Help Get-ChildItem -Parameter Hidden` → `Get-ChildItem $HOME -Hidden` → `Get-Help Get-ChildItem -Parameter Attributes`  
-**Note:** The help for `-Force` does not mention `-Hidden`, but the help for `-Hidden` mentions both `-Force` and `-Attributes`.
+**Answer:** `-Force` shows hidden files along with the normal ones. There are other ways: `-Hidden` shows hidden items only, and so does `-Attributes Hidden` (or just `H`).  
+**Path:** `Get-ChildItem $HOME` (no AppData) → `Get-Help Get-ChildItem -Parameter Force` → `Get-ChildItem $HOME -Force` (now AppData is there) → `Get-Help Get-ChildItem -Parameter Hidden` → `Get-ChildItem $HOME -Hidden` → `Get-Help Get-ChildItem -Parameter Attributes`  
+**Note:** The help for `-Hidden` mentions the other two ways. The help for `-Force` doesn't mention them.
 
 ### Q4 — the 20 newest System events
 **Answer:** `Get-WinEvent -LogName System -MaxEvents 20`  
 **Path:** `Get-Help Get-WinEvent -Examples` → `Get-Help Get-WinEvent -Parameter MaxEvents` → `Get-Help Get-WinEvent -Parameter Oldest` → ran the command  
-**Note:** The help for `-MaxEvents` does not say which events come first. The help for `-Oldest` does: by default events are returned newest first, so no sorting is needed.
+**Note:** The parameter help for `-MaxEvents` doesn't say which events come first. The help for `-Oldest` says the default order is newest first, so I didn't need to sort anything.
 
 ### Q5 — wildcards in `Get-Process -Name`
-**Answer:** Yes. The line of help is `Accept wildcard characters?  true`. The description also says "You can specify multiple process names separated by commas and use wildcard characters."  
-**Path:** `Get-Help Get-Process -Parameter Name` → checked with `Get-Process -Name svc*`, which returned 40 `svchost` processes  
+**Answer:** Yes. The help line is `Accept wildcard characters?  true`. The description says the same: "You can specify multiple process names separated by commas and use wildcard characters."  
+**Path:** `Get-Help Get-Process -Parameter Name` → tried `Get-Process -Name svc*` and got 40 `svchost` processes
 
 ### Q6 — what `gci` is
-**Answer:** `gci` is an alias of `Get-ChildItem`. The other aliases on my machine are `dir` and `ls`.  
-**Path:** `Get-Alias gci` → `Get-Alias -Definition Get-ChildItem`  
+**Answer:** An alias of `Get-ChildItem`. On my machine the same command also has the aliases `dir` and `ls`.  
+**Path:** `Get-Alias gci` → `Get-Alias -Definition Get-ChildItem`
 
 ### Q7 — cmdlets with the noun Item
-**Answer:** Nine: `Clear-Item`, `Copy-Item`, `Get-Item`, `Invoke-Item`, `Move-Item`, `New-Item`, `Remove-Item`, `Rename-Item`, `Set-Item`.  
-**Path:** `Get-Command -Noun Item` → `(Get-Command -Noun Item).Count` (printed `9`)  
+**Answer:** There are nine: `Clear-Item`, `Copy-Item`, `Get-Item`, `Invoke-Item`, `Move-Item`, `New-Item`, `Remove-Item`, `Rename-Item`, `Set-Item`.  
+**Path:** `Get-Command -Noun Item` → `(Get-Command -Noun Item).Count` (printed `9`)
 
 ### Q8 — Create or New
-**Answer:** `New`. `Create` is not an approved verb. `Get-Verb` shows the list of approved verbs.  
+**Answer:** `New`. `Create` is not in the list of approved verbs, and `Get-Verb` is the command that shows this list.  
 **Path:** `Get-Command -Verb Create` → `Get-Command *verb*` → `Get-Help Get-Verb -Examples` → `Get-Verb -Verb Create` → `Get-Verb -Verb New`  
-**Note:** Dead end first: `Get-Command -Verb Create` printed nothing, not even an error. That only shows that no command uses the verb. `Get-Verb` settled it: nothing for `Create`, and "Creates a resource" for `New`.
+**Note:** The first command was a dead end. It printed nothing, not even an error, and that only means no command here uses `Create`. `Get-Verb` gave the real answer: nothing for `Create`, "Creates a resource" for `New`.
 
 ### Q9 — memory properties of a process
-**Answer:** `WorkingSet64`, `PrivateMemorySize64`, `PagedMemorySize64`, `VirtualMemorySize64` (also `PeakWorkingSet64` and others).  
+**Answer:** `WorkingSet64`, `PrivateMemorySize64`, `PagedMemorySize64` and `VirtualMemorySize64`. There are more, for example `PeakWorkingSet64`.  
 **Path:** `Get-Help Get-Process -Examples` (Example 1 says to use `Get-Member`) → `Get-Process | Get-Member -MemberType Property` → `Get-Process | Get-Member -Name *Memory*,*WorkingSet*`  
-**Note:** The full property list was long, so I filtered it by name in the last step.
+**Note:** The full list of properties is long, so the last command filters it by name.
 
 ### Q10 — the type `Get-Service` returns
 **Answer:** `System.ServiceProcess.ServiceController`  
 **Path:** `Get-Service | Get-Member` → `Get-Help Get-Service -Full` (section OUTPUTS) → checked with `(Get-Service)[0].GetType().FullName`  
-**Note:** `Get-Member` was misleading here. Its first line says `System.Service.ServiceController#StartupType`, which is not the name of the .NET class. Lower in the same output the property `DependentServices` has the type `System.ServiceProcess.ServiceController[]`, so I looked for a second source.
+**Note:** `Get-Member` can confuse you here. Its first line says `System.Service.ServiceController#StartupType`, and that is not the .NET class. But further down, `DependentServices` has the type `System.ServiceProcess.ServiceController[]`. The two names didn't match, so I checked the full help.
 
 ### Q11 — comparison operators
-**Answer:** `about_Comparison_Operators`. The operator is `-ceq`: the topic calls it "the case-sensitive version of -eq".  
-**Path:** `Get-Help about_*compar*` → `Get-Help about_Comparison_Operators` (section "Common features") → checked: `"Abc" -eq "abc"` is `True`, `"Abc" -ceq "abc"` is `False`  
-**Note:** Only one topic matched the wildcard, so the first command already opened the full text and the second one was not needed.
+**Answer:** The topic is `about_Comparison_Operators` and the operator is `-ceq`, "the case-sensitive version of -eq".  
+**Path:** `Get-Help about_*compar*` → `Get-Help about_Comparison_Operators` (section "Common features") → tried both: `"Abc" -eq "abc"` is `True`, `"Abc" -ceq "abc"` is `False`  
+**Note:** Only one topic matched the wildcard, so the first command opened the whole text at once. The second one was extra.
 
 ### Q12 — does a computer answer on TCP 443
-**Answer:** `Test-NetConnection example.com -Port 443` (result: `TcpTestSucceeded : True`). A second way is `Test-Connection example.com -TcpPort 443` (result: `True`).  
+**Answer:** `Test-NetConnection example.com -Port 443`. I got `TcpTestSucceeded : True`. `Test-Connection example.com -TcpPort 443` also works and just prints `True`.  
 **Path:** `Get-Command *connection*` → `Get-Help Test-NetConnection -Examples` → `Get-Help Test-NetConnection -Parameter Port` → ran it → `Get-Help Test-Connection -Parameter TcpPort` → ran it  
-**Note:** Dead end: `Get-Help Test-NetConnection -Examples` printed "Get-Help cannot find the Help files for this cmdlet", although `Update-Help` had been run. Only the parameter's syntax was available, with no description. `Test-Connection` has full help for `-TcpPort`.
+**Note:** Another dead end: for the examples of `Test-NetConnection` I got "Get-Help cannot find the Help files for this cmdlet", even though I had run `Update-Help`. For `-Port` there was only the syntax with no description. The help for `Test-Connection -TcpPort` is complete.
 
 ### Q13 — `-WhatIf`
-**Answer:** It shows what the command would do, but does not run it. The topic is `about_CommonParameters` (section "Risk management parameters").  
-**Path:** `Get-Help Stop-Service -Parameter WhatIf` → `Get-Help about_*common*` → `Get-Help about_CommonParameters` → checked with `Stop-Service -Name Spooler -WhatIf`, which printed `What if: Performing the operation "Stop-Service" on target "Print Spooler (Spooler)".`  
+**Answer:** It shows what the command would do and doesn't run it. The topic is `about_CommonParameters`, section "Risk management parameters".  
+**Path:** `Get-Help Stop-Service -Parameter WhatIf` → `Get-Help about_*common*` → `Get-Help about_CommonParameters` → tried `Stop-Service -Name Spooler -WhatIf`, which printed `What if: Performing the operation "Stop-Service" on target "Print Spooler (Spooler)".`
 
 ### Q14 — write a CSV without overwriting
-**Answer:** `Export-Csv`, with `-NoClobber`.  
-**Path:** `Get-Command -Verb Export` → `Get-Help Export-Csv -Examples` → `Get-Help Export-Csv -Parameter NoClobber` → exported to the same file twice; the second time, with `-NoClobber`, it refused: `The file '...\svc.csv' already exists.`  
-**Note:** None of the 13 examples uses `-NoClobber`. It was only in the parameter help.
+**Answer:** `Export-Csv` with `-NoClobber`.  
+**Path:** `Get-Command -Verb Export` → `Get-Help Export-Csv -Examples` → `Get-Help Export-Csv -Parameter NoClobber` → exported to the same file twice. The second time I added `-NoClobber` and got the error `The file '...\svc.csv' already exists.`  
+**Note:** The help has 13 examples and none of them uses `-NoClobber`. I found it in the parameter help.
 
 ### Q15 — execution policy
-**Answer:** Right now it is `RemoteSigned`, set at the `LocalMachine` scope; the other scopes are `Undefined`. `Set-ExecutionPolicy` changes it, and `-Scope CurrentUser` changes it only for my user. I did not change it.  
-**Path:** `Get-Command *ExecutionPolicy*` → `Get-ExecutionPolicy` → `Get-ExecutionPolicy -List` → `Get-Help Set-ExecutionPolicy -Examples` (Example 4) → `Get-Help Set-ExecutionPolicy -Parameter Scope`  
+**Answer:** On my machine it is `RemoteSigned`. It is set for `LocalMachine`, and all the other scopes are `Undefined`. `Set-ExecutionPolicy` changes it, and `-Scope CurrentUser` changes it only for my user. I left it as it was.  
+**Path:** `Get-Command *ExecutionPolicy*` → `Get-ExecutionPolicy` → `Get-ExecutionPolicy -List` → `Get-Help Set-ExecutionPolicy -Examples` (Example 4) → `Get-Help Set-ExecutionPolicy -Parameter Scope`
 
 ## Three of them in CMD
 
-Full output: [evidence/cmd-equivalents.txt](evidence/cmd-equivalents.txt).
+The full output is in [evidence/cmd-equivalents.txt](evidence/cmd-equivalents.txt).
 
-| Question | CMD command that answers it | Help I read | What I could not find |
+| Question | CMD command | Help I read | What I could not find |
 |---|---|---|---|
-| Q1 — stop a service | `net stop <service>` or `sc stop <service>` | `help` → `net help stop` → `sc stop /?` (failed) → `sc /?` | A switch like `-Force`. `net help stop` only warns that "Stopping one service can stop others", and `sc /?` describes `stop` in one line. |
-| Q2 — folder and all subfolders | `dir /s` (I ran `dir /s /b`) | `help` → `dir /?` | An example. `dir /?` lists the switches but shows no complete command. |
-| Q3 — hidden files | `dir /a:h` (I ran `dir /a:h %USERPROFILE%`) | `dir /?` | How to list hidden and normal files together, like `-Force`. The help says `/A` takes attributes, but not what `/A` does without one. |
+| Q1, stop a service | `net stop <service>` or `sc stop <service>` | `help` (it lists `sc` but not `net`) → `net help stop` (I knew `net` from the lab guide) → `sc stop /?` (failed) → `sc /?` | Anything like `-Force`. `net help stop` only warns that "Stopping one service can stop others", and `sc /?` has one line about `stop`. |
+| Q2, folder and all subfolders | `dir /s` (I ran `dir /s /b`) | `help` → `dir /?` | An example. `dir /?` lists the switches but never shows a complete command. |
+| Q3, hidden files | `dir /a:h` (I ran `dir /a:h %USERPROFILE%`) | `dir /?` | How to see hidden and normal files together, like with `-Force`. The help doesn't say what `/A` does without a letter after it. |
 
-I did not actually stop a service in CMD; I only read the help for it.
+For Q1 I only read the help. I didn't stop a service from CMD.
 
 ## Which help was harder, and why
 
-CMD's help was harder, because it has no single set of rules. The clearest case was Q1: `dir /?` prints help, but `sc stop /?` took `/?` as the name of a service and answered `[SC] OpenService FAILED 123`, so I had to go one level up to `sc /?`, and `net` needed a third form, `net help stop`. In PowerShell the same `Get-Help <name> -Parameter <parameter>` worked for services, files, events and CSV. Finding a command by its name was also different: `Get-Command *service*` does the search, while CMD only has the `help` list to read through, and `net` is not in that list at all. The CMD help never says what a command returns, because it is only text; in PowerShell `Get-Process | Get-Member` listed every memory property for Q9. PowerShell was not perfect either: for `Test-NetConnection` it had no examples even after `Update-Help`, and in Q10 `Get-Member` showed a type name that was not the real class. The one advantage of `dir /?` was its size: all the switches fit on about one screen, while `Get-Help Get-ChildItem -Examples` ran to about 400 lines.
+CMD was harder, because every program has its own way to ask for help. `dir /?` works, but `sc stop /?` thought `/?` was the name of a service and answered `[SC] OpenService FAILED 123`. The help I needed was one level up, in `sc /?`, and for `net` it is `net help stop`. In PowerShell I used the same `Get-Help <name> -Parameter <parameter>` for services, files, events and CSV. If I don't know the name of a command, `Get-Command *service*` finds it, but in CMD there is only the `help` list, and `net` isn't even in it. CMD help also doesn't tell you what a command returns, while `Get-Process | Get-Member` gave me all the memory properties for Q9. PowerShell had problems too: no examples for `Test-NetConnection` even after `Update-Help`, and a confusing type name in Q10. I'll give CMD one point: `dir /?` is about 40 lines, and `Get-Help Get-ChildItem -Examples` is about 400.
 
 ## What did not work the first time
 
-- **PowerShell 5.1.** The VM opened Windows PowerShell 5.1, so I installed version 7 with `winget install --id Microsoft.PowerShell --source winget`.
-- **`sc stop /?`.** It is not a help command: it tried to open a service called `/?` and gave error 123. `sc /?` worked.
-- **Times in the transcript.** The VM was in the wrong time zone, so I ran `tzutil /s "Qyzylorda Standard Time"`. The PowerShell window that was already open kept showing the old zone, so times in `help-session.txt` such as 7:15 AM are 20:15 in Almaty.
+- The VM opened Windows PowerShell 5.1 and the lab needs version 7. I installed it with `winget install --id Microsoft.PowerShell --source winget`.
+- `sc stop /?` tried to open a service called `/?` and gave error 123. `sc /?` worked.
+- The VM had the wrong time zone. I fixed it with `tzutil /s "Qyzylorda Standard Time"`, but the PowerShell window that was already open kept the old one. So 7:15 AM in `help-session.txt` is 20:15 in Almaty.
 
 ## AI use
 
-Claude suggested which help commands to run for each question and helped with the wording of this README. I ran all the commands myself in my VM, and the answers come from the local help and output saved in `evidence/`. No web search was used for the answers.
+Claude suggested which help commands to run for each question. It also drafted and edited this README from my logs, including the comparison paragraph. I ran all the commands myself in my VM, and the output behind every answer is in `evidence/`.
 
 ## Evidence
 
-- [evidence/help-session.txt](evidence/help-session.txt) — PowerShell transcript: every command and its output for Q1–Q15
-- [evidence/cmd-equivalents.txt](evidence/cmd-equivalents.txt) — CMD help and output for Q1, Q2 and Q3
+- [evidence/help-session.txt](evidence/help-session.txt): PowerShell transcript with every command and its output for Q1 to Q15
+- [evidence/cmd-equivalents.txt](evidence/cmd-equivalents.txt): CMD help and output for Q1, Q2 and Q3

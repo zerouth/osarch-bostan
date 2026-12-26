@@ -50,19 +50,19 @@ Week __ — ____ : [tools/____.md](tools)
 
 | Assignment | Tool | What for |
 | :--- | :--- | :--- |
-| Ticket 1 | Gemini | Support engineer ticket analysis, structuring build documentation for non-IT users |
-| Ticket 2 | Claude | Collecting Shop.kz prices, compatibility checks on PCPartPicker, builds.md / README structure and wording |
-| Ticket 3 | Claude | Reading the command output layer by layer and suggesting the next check, formatting transcript-linux.md rows from my real commands and output, README / explanation.md wording |
-| Lab 0 | Gemini | Command explanations, README structure and wording |
-| Lab 1 | Gemini | Step-by-step VM setup guidance, README structure and wording |
-| Lab 2 | Gemini | Windows guest and NAT network setup guidance, README structure and wording |
-| Lab 3 | Claude | Part specs lookup, README structure and wording |
-| Lab 4 | Claude | Step-by-step guidance for the commands, troubleshooting (stopped apt job), README structure and wording |
-| Lab 5 | Claude | Step-by-step guidance for the commands, byte-level diagnosis check, README structure and wording |
-| Lab 6 | Claude | Step-by-step guidance for the commands, troubleshooting (stress-ng SIGILL, guest freezes without swap), README structure and wording |
-| Lab 7 | Claude | Which command or switch to use for each challenge, reading the errors (Notepad, robocopy log, sfc), README structure and wording |
-| Lab 8 | Claude | Hints for which command fits each Bandit level, the level 12 unpacking loop, help writing and checking bandit.sh, README structure and wording |
-| Lab 9 | Claude | Suggesting which help commands to run for each question, reading the output, README structure and wording |
+| Ticket 1 | Gemini | Helped me understand the ticket and plan a build document that non-IT people can follow |
+| Ticket 2 | Claude | Collected prices from Shop.kz, checked compatibility on PCPartPicker, helped write builds.md and the README |
+| Ticket 3 | Claude | Read the output with me layer by layer and suggested what to check next, put my real commands and output into transcript-linux.md, helped write the README and explanation.md |
+| Lab 0 | Gemini | Explained the commands, helped write the README |
+| Lab 1 | Gemini | Guided me through the VM setup step by step, helped write the README |
+| Lab 2 | Gemini | Guided me through the Windows guest and the NAT network, helped write the README |
+| Lab 3 | Claude | Looked up part specs, helped write the README |
+| Lab 4 | Claude | Gave me the commands step by step, helped with a stopped apt job, helped write the README |
+| Lab 5 | Claude | Gave me the commands step by step, checked my byte-level diagnosis, helped write the README |
+| Lab 6 | Claude | Gave me the commands step by step, helped with the stress-ng SIGILL error and the guest freezing without swap, helped write the README |
+| Lab 7 | Claude | Suggested which command or switch fits each challenge, explained the errors (Notepad, robocopy log, sfc), helped write the README |
+| Lab 8 | Claude | Gave hints about which command fits each Bandit level, helped with the level 12 unpacking loop, helped write and check bandit.sh and the README |
+| Lab 9 | Claude | Suggested which help commands to run for each question, explained the output, drafted and edited the README and the comparison paragraph from my logs |
 
 
 Declaring this costs nothing. Not declaring it, when it comes up at the defence, costs the assignment.
