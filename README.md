@@ -4,7 +4,7 @@
 **Group:** CYB26-6  
 **Host machine:** Intel Core i5-11400H, 16 GB RAM, Windows 11  
 **Hypervisor:** Oracle VirtualBox 7.x  
-**Guest operating systems:** Ubuntu Server 26.04 LTS (VM "Ubuntu", hostname Innotech), Windows 11 Enterprise Evaluation (VM "Windows")
+**Guest operating systems:** Ubuntu Server 26.04 LTS (VM "Ubuntu", hostname Innotech), Windows 11 Pro (VM "Windows", reinstalled 26.12.2026; Enterprise Evaluation before that)
 
 ---
 
@@ -21,7 +21,7 @@
 | 6 | Live processes and memory pressure | [labs/lab06-processes](labs/lab06-processes) | Submitted |
 | 7 | CLI dojo | [labs/lab07-cli-dojo](labs/lab07-cli-dojo) | Submitted |
 | 8 | Bandit and your first bash script | [labs/lab08-bandit](labs/lab08-bandit) | Submitted |
-| 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | |
+| 9 | Help-system scavenger hunt | [labs/lab09-powershell-help](labs/lab09-powershell-help) | Submitted |
 | 10 | The fleet report | [labs/lab10-pipeline](labs/lab10-pipeline) | |
 | 11 | One tool, two shells | [labs/lab11-two-shells](labs/lab11-two-shells) | |
 | 12 | Onboarding, twice | [labs/lab12-identity](labs/lab12-identity) | |
@@ -62,6 +62,7 @@ Week __ — ____ : [tools/____.md](tools)
 | Lab 6 | Claude | Step-by-step guidance for the commands, troubleshooting (stress-ng SIGILL, guest freezes without swap), README structure and wording |
 | Lab 7 | Claude | Which command or switch to use for each challenge, reading the errors (Notepad, robocopy log, sfc), README structure and wording |
 | Lab 8 | Claude | Hints for which command fits each Bandit level, the level 12 unpacking loop, help writing and checking bandit.sh, README structure and wording |
+| Lab 9 | Claude | Suggesting which help commands to run for each question, reading the output, README structure and wording |
 
 
 Declaring this costs nothing. Not declaring it, when it comes up at the defence, costs the assignment.
