@@ -5847,3 +5847,355 @@ PS C:\Users\bostan\osarch-bostan> Stop-Transcript
 PowerShell transcript end
 End time: 20261226071958
 **********************
+**********************
+PowerShell transcript start
+Start time: 20261226072644
+Username: win-bostan\bostan
+RunAs User: win-bostan\bostan
+Configuration Name: 
+Machine: WIN-BOSTAN (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Process ID: 2084
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is labs\lab09-powershell-help\evidence\help-session.txt
+PS C:\Users\bostan\osarch-bostan> # Q10 again
+PS C:\Users\bostan\osarch-bostan> Get-Help Get-Service -Full
+
+NAME
+    Get-Service
+
+SYNOPSIS
+    Gets the services on the computer.
+
+
+SYNTAX
+    Get-Service [-DependentServices <System.Management.Automation.SwitchParameter>] [-Exclude
+    <System.String[]>] [-Include <System.String[]>] [[-Name] <System.String[]>] [-RequiredServices
+    <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+    Get-Service [-DependentServices <System.Management.Automation.SwitchParameter>] -DisplayName
+    <System.String[]> [-Exclude <System.String[]>] [-Include <System.String[]>] [-RequiredServices
+    <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+    Get-Service [-DependentServices <System.Management.Automation.SwitchParameter>] [-Exclude
+    <System.String[]>] [-Include <System.String[]>] [-InputObject
+    <System.ServiceProcess.ServiceController[]>] [-RequiredServices
+    <System.Management.Automation.SwitchParameter>] [<CommonParameters>]
+
+
+DESCRIPTION
+    > **This cmdlet is only available on the Windows platform.**
+
+    The `Get-Service` cmdlet gets objects that represent the services on a computer, including running and
+    stopped services. By default, when `Get-Service` is run without parameters, all the local computer's
+    services are returned.
+
+    You can direct this cmdlet to get only particular services by specifying the service name or the display
+    name of the services, or you can pipe service objects to this cmdlet.
+
+
+PARAMETERS
+    -DependentServices [<System.Management.Automation.SwitchParameter>]
+        Indicates that this cmdlet gets only the services that depend upon the specified service.
+
+        Required?                    false
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  false
+
+    -DisplayName <System.String[]>
+        Specifies, as a string array, the display names of services to be retrieved. Wildcards are
+        permitted.
+
+        Required?                    true
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  true
+
+    -Exclude [<System.String[]>]
+        Specifies, as a string array, a service or services that this cmdlet excludes from the operation.
+        The value of this parameter qualifies the **Name** parameter. Enter a name element or pattern, such
+        as `s*`. Wildcards are permitted.
+
+        Required?                    false
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  true
+
+    -Include [<System.String[]>]
+        Specifies, as a string array, a service or services that this cmdlet includes in the operation. The
+        value of this parameter qualifies the **Name** parameter. Enter a name element or pattern, such as
+        `s*`. Wildcards are permitted.
+
+        Required?                    false
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  true
+
+    -InputObject [<System.ServiceProcess.ServiceController[]>]
+        Specifies **ServiceController** objects representing the services to be retrieved. Enter a variable
+        that contains the objects, or type a command or expression that gets the objects. You can pipe a
+        service object to this cmdlet.
+
+        Required?                    false
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  false
+
+    -Name [<System.String[]>]
+        Specifies the service names of services to be retrieved. Wildcards are permitted.
+
+        Required?                    false
+        Position?                    0
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  true
+
+    -RequiredServices [<System.Management.Automation.SwitchParameter>]
+        Indicates that this cmdlet gets only the services that this service requires. This parameter gets
+        the value of the **ServicesDependedOn** property of the service.
+
+        Required?                    false
+        Position?                    Named
+        Default value
+        Accept pipeline input?       false
+        Aliases                      none
+        Accept wildcard characters?  true
+
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see
+        about_CommonParameters (https://go.microsoft.com/fwlink/?LinkID=113216).
+
+INPUTS
+    System.ServiceProcess.ServiceController
+        You can pipe a service object to this cmdlet.
+
+    System.String
+        You can pipe a service name to this cmdlet.
+
+
+OUTPUTS
+    System.ServiceProcess.ServiceController
+        This cmdlet returns objects that represent the services on the computer.
+
+
+NOTES
+
+    PowerShell includes the following aliases for `Get-Service`:
+
+    - Windows:
+      - `gsv`
+
+    This cmdlet is only available on Windows platforms.
+
+    PowerShell 6.0 introduced the following changes:
+
+    - The **ServiceController** objects now include the following properties:
+      - **UserName**
+      - **Description**
+      - **DelayedAutoStart**
+      - **BinaryPathName**
+      - **StartupType**
+    - The command no longer includes the **ComputerName** parameter. To use this command on a remote
+      computer, use the `Invoke-Command` to target a remote system.
+
+    This cmdlet can display services only when the current user has permission to see them. If this
+    cmdlet does not display services, you might not have permission to see them.
+
+    To find the service name and display name of each service on your system, type `Get-Service`. The
+    service names appear in the **Name** column, and the display names appear in the **DisplayName**
+    column.
+
+    > [!NOTE]
+    > Typically, `Get-Service` returns information about services and not driver. However, if you
+    > specify the name of a driver, `Get-Service` returns information about the driver.
+    >
+    > - Enumeration doesn't include device driver services
+    > - When a wildcard is specified, the cmdlet only returns Windows services
+    > - If you specify the **Name** or **DisplayName** that is an exact match to a device service name,
+    >   then the device instance is returned
+
+    When you sort in ascending order by status value, `Stopped` services appear before `Running`
+    services. The **Status** property of a service is an enumerated value in which the names of the
+    statuses represent integer values. The sort is based on the integer value, not the name. `Running`
+    appears before `Stopped` because `Stopped` has a value of `1`, and `Running` has a value of `4`. For
+    more information, see
+    [ServiceControllerStatus](xref:System.ServiceProcess.ServiceControllerStatus).
+
+    --------- Example 1: Get all services on the computer ---------
+
+    This example gets all of the services on the computer. It behaves as though you typed
+    `Get-Service *`. The default display shows the status, service name, and display name of each
+    service.
+    
+    ```powershell
+    Get-Service
+    ```
+
+     --------- Example 2: Get services that begin with a search string ---------
+
+    This example retrieves services with service names that begin with `WMI` (Windows Management
+    Instrumentation).
+    
+    ```powershell
+    Get-Service "wmi*"
+    ```
+
+     --------- Example 3: Display services that include a search string ---------
+
+    This example displays services with a display name that includes the word `network`. Searching the
+    display name finds network-related services even when the service name doesn't include `Net`, such
+    as xmlprov, the Network Provisioning Service.
+    
+    ```powershell
+    Get-Service -DisplayName "*network*"
+    ```
+
+     --------- Example 4: Get services that begin with a search string and an exclusion ---------
+
+    This example only gets the services with service names that begin with `win`, except for the WinRM
+    service.
+    
+    ```powershell
+    Get-Service -Name "win*" -Exclude "WinRM"
+    ```
+
+     --------- Example 5: Display services that are currently active ---------
+
+    This example displays only the services with a status of `Running`.
+    
+    ```powershell
+    Get-Service | Where-Object {$_.Status -eq "Running"}
+    ```
+    
+    `Get-Service` gets all the services on the computer and sends the objects down the pipeline. The
+    `Where-Object` cmdlet, selects only the services with a **Status** property that equals `Running`.
+    
+    Status is only one property of service objects. To see all of the properties, type
+    `Get-Service | Get-Member`.
+
+     --------- Example 6: List the services on the computer that have dependent services ---------
+
+    This example gets services that have dependent services.
+    
+    ```powershell
+    Get-Service | Where-Object {$_.DependentServices} |
+        Format-List -Property Name, DependentServices, @{
+            Label = "NoOfDependentServices"
+            Expression = {$_.DependentServices.Count}
+        }
+    ```
+    
+    ```Output
+    Name                  : AudioEndpointBuilder
+    DependentServices     : {AudioSrv}
+    NoOfDependentServices : 1
+    
+    Name                  : Dhcp
+    DependentServices     : {WinHttpAutoProxySvc}
+    NoOfDependentServices : 1
+    ...
+    ```
+    
+    The `Get-Service` cmdlet gets all the services on the computer and sends the objects down the
+    pipeline. The `Where-Object` cmdlet selects the services whose **DependentServices** property isn't
+    null.
+    
+    The results are sent down the pipeline to the `Format-List` cmdlet. The **Property** parameter
+    displays the name of the service, the name of the dependent services, and a calculated property that
+    displays the number of dependent services for each service.
+
+     --------- Example 7: Sort services by property value ---------
+
+    This example shows that when you sort services in ascending order by the value of their **Status**
+    property, stopped services appear before running services. This happens because the value of
+    **Status** is an enumeration, in which `Stopped` has a value of `1`, and `Running` has a value of
+    `4`. For more information, see
+    [ServiceControllerStatus](xref:System.ServiceProcess.ServiceControllerStatus).
+    
+    To list running services first, use the **Descending** parameter of the `Sort-Object` cmdlet.
+    
+    ```powershell
+    Get-Service "s*" | Sort-Object Status
+    ```
+    
+    ```Output
+    Status   Name               DisplayName
+    ------   ----               -----------
+    Stopped  stisvc             Windows Image Acquisition (WIA)
+    Stopped  SwPrv              MS Software Shadow Copy Provider
+    Stopped  SysmonLog          Performance Logs and Alerts
+    Running  Spooler            Print Spooler
+    Running  srservice          System Restore Service
+    Running  SSDPSRV            SSDP Discovery Service
+    Running  ShellHWDetection   Shell Hardware Detection
+    Running  Schedule           Task Scheduler
+    Running  SCardSvr           Smart Card
+    Running  SamSs              Security Accounts Manager
+    Running  SharedAccess       Windows Firewall/Internet Connectio...
+    Running  SENS               System Event Notification
+    Running  seclogon           Secondary Logon
+    ```
+
+     --------- Example 8: Get the dependent services of a service ---------
+
+    This example gets the services that the WinRM service requires. The value of the service's
+    **ServicesDependedOn** property is returned.
+    
+    ```powershell
+    Get-Service "WinRM" -RequiredServices
+    ```
+
+     --------- Example 9: Get a service through the pipeline operator ---------
+
+    This example gets the WinRM service on the local computer. The service name string, enclosed in
+    quotation marks, is sent down the pipeline to `Get-Service`.
+    
+    ```powershell
+    "WinRM" | Get-Service
+    ```
+
+
+RELATED LINKS
+    Online Version https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-service?
+    view=powershell-7.5&WT.mc_id=ps-gethelp
+    Invoke-Command ../Microsoft.PowerShell.Core/Invoke-Command.md
+    New-Service New-Service.md
+    Restart-Service Restart-Service.md
+    Resume-Service Resume-Service.md
+    Set-Service Set-Service.md
+    Start-Service Start-Service.md
+    Stop-Service Stop-Service.md
+    Suspend-Service Suspend-Service.md
+    Remove-Service Remove-Service.md
+
+
+PS C:\Users\bostan\osarch-bostan> (Get-Service)[0].GetType().FullName
+System.ServiceProcess.ServiceController
+PS C:\Users\bostan\osarch-bostan> Stop-Transcript
+**********************
+PowerShell transcript end
+End time: 20261226072645
+**********************
